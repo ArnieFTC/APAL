@@ -22,6 +22,7 @@ import { useLearner } from '../learner';
 import { go, href } from '../router';
 import { loadLeaderboard, type BoardRow } from '../store/progressStore';
 import { watchLiveGame } from '../store/live';
+import { watchUnread } from '../store/chat';
 
 export const viewKey = (v: View) => `view_${v}` as StringKey;
 
@@ -36,7 +37,7 @@ function useNextCheck() {
 
 export function SkillMap() {
   const { t, tl } = useI18n();
-  const { progress, pathway, cls } = useLearner();
+  const { progress, pathway, cls, uid } = useLearner();
   const now = Date.now();
   const due = dueReviews(pathway, progress, now);
   const nextCheck = useNextCheck();
@@ -46,6 +47,9 @@ export function SkillMap() {
   };
   const [liveId, setLiveId] = useState<string | null>(null);
   useEffect(() => (cls ? watchLiveGame(cls.code, setLiveId) : undefined), [cls]);
+  const chatOn = !!cls && !!uid && !cls.chatOff;
+  const [unread, setUnread] = useState(false);
+  useEffect(() => (chatOn ? watchUnread(cls!.code, uid!, setUnread) : undefined), [chatOn, cls, uid]);
 
   // Consecutive skills that share a unit are shown under one heading.
   const units: { title: string; skills: Skill[] }[] = [];
@@ -66,6 +70,12 @@ export function SkillMap() {
         {cls?.leaderboardOn && (
           <a className="chip-link" href={href('/board')}>
             ▲ {t('leaderboard')}
+          </a>
+        )}
+        {chatOn && (
+          <a className="chip-link" href={href('/chat')}>
+            💬 {t('chat')}
+            {unread && <span className="dot" aria-label={t('newMessages')} />}
           </a>
         )}
       </nav>

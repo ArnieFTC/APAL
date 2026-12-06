@@ -14,6 +14,7 @@ import { PracticeRoute } from './screens/Practice';
 import { LivePlay } from './screens/LivePlay';
 import { LiveHost, LiveSetup } from './screens/Live';
 import { CustomEditor } from './screens/CustomEditor';
+import { StudentChat, TeacherChat } from './screens/Chat';
 import { TeacherClass, TeacherHome, TeacherSignIn } from './screens/Teacher';
 import { classCodeOf, getClass, isTeacher, type ClassInfo } from './store/classes';
 import { loadCustom } from './store/custom';
@@ -81,6 +82,7 @@ export default function App() {
       if (sub === 'play' && (arg === 'quiz' || arg === 'board')) page = <LiveSetup key={arg} code={code} kind={arg} />;
       else if (sub === 'live' && arg) page = <LiveHost key={arg} code={code} id={arg} />;
       else if (sub === 'questions') page = <CustomEditor code={code} />;
+      else if (sub === 'chat') page = <TeacherChat code={code} />;
       else page = <TeacherClass code={code} />;
     }
     return (
@@ -133,6 +135,8 @@ function LearnerRoutes({ route }: { route: string[] }) {
       return <Leaderboard />;
     case 'live':
       return <LivePlay key={a} id={a} />;
+    case 'chat':
+      return <StudentChat />;
     default:
       return <SkillMap />;
   }

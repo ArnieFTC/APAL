@@ -3,6 +3,8 @@ import { getPathway } from '../content';
 import { withCustom, type CustomContent } from '../content/custom';
 import { loadCustom } from '../store/custom';
 import { endGame, watchLiveGame } from '../store/live';
+import { auth } from '../firebase';
+import { setChatOff, watchUnread } from '../store/chat';
 import { Loading } from '../components/ui';
 import { levelOf, newProgress, skillOf, skillView } from '../engine/progress';
 import { DAY_MS } from '../engine/scheduler';
@@ -110,6 +112,9 @@ export function TeacherClass({ code }: { code: string }) {
   const [students, setStudents] = useState<StudentRow[] | null>(null);
   const [custom, setCustom] = useState<CustomContent | null>(null);
   const [liveId, setLiveId] = useState<string | null>(null);
+  const [unread, setUnread] = useState(false);
+  const me = auth.currentUser?.uid;
+  useEffect(() => (me ? watchUnread(code, me, setUnread) : undefined), [code, me]);
 
   useEffect(() => {
     getClass(code).then(setCls, console.error);
@@ -131,6 +136,11 @@ export function TeacherClass({ code }: { code: string }) {
     const days = Math.floor((now - ms) / DAY_MS);
     return days < 1 ? t('today') : t('daysAgo', { n: days });
   };
+
+  async function toggleChat(on: boolean) {
+    setCls((c) => (c ? { ...c, chatOff: !on } : c));
+    await setChatOff(code, !on);
+  }
 
   async function toggleBoard(on: boolean) {
     setCls((c) => (c ? { ...c, leaderboardOn: on } : c));
@@ -186,6 +196,21 @@ export function TeacherClass({ code }: { code: string }) {
       <a className="button" href={href(`/class/${code}/questions`)}>
         ✎ {t('editQuestions')}
       </a>
+
+      <section className="card chat-card">
+        <h2>
+          💬 {t('chat')}
+          {unread && <span className="dot" aria-label={t('newMessages')} />}
+        </h2>
+        <p className="muted">{t('chatNote')}</p>
+        <label className="toggle">
+          <input type="checkbox" checked={!cls.chatOff} onChange={(e) => toggleChat(e.target.checked)} />
+          <span>{t('chatAllow')}</span>
+        </label>
+        <a className="button primary" href={href(`/class/${code}/chat`)}>
+          {t('openChat')}
+        </a>
+      </section>
 
       <h2>{t('students')}</h2>
       {!students ? (

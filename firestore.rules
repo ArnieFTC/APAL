@@ -48,6 +48,32 @@ service cloud.firestore {
         allow write: if teaches(code);
       }
 
+      // Class chat. Everyone in the class reads and writes, unless the teacher turned it off for students.
+      // Each person may only set their own 👍/👎; authors and the teacher can delete.
+      match /messages/{msgId} {
+        function chatOpen() {
+          return inClass(code) && classDoc(code).chatOff != true;
+        }
+        allow read: if teaches(code) || chatOpen();
+        allow create: if (teaches(code) || chatOpen())
+                      && request.resource.data.uid == request.auth.uid
+                      && request.resource.data.teacher == teaches(code)
+                      && request.resource.data.text is string
+                      && request.resource.data.text.size() > 0
+                      && request.resource.data.text.size() <= 500
+                      && request.resource.data.name is string
+                      && request.resource.data.name.size() <= 60
+                      && request.resource.data.at == request.time
+                      && request.resource.data.reactions == {}
+                      && request.resource.data.keys().hasOnly(['uid', 'name', 'teacher', 'text', 'at', 'reactions']);
+        allow update: if (teaches(code) || chatOpen())
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+                      && request.resource.data.reactions.diff(resource.data.reactions).affectedKeys().hasOnly([request.auth.uid])
+                      && (!(request.auth.uid in request.resource.data.reactions)
+                          || request.resource.data.reactions[request.auth.uid] in ['up', 'down']);
+        allow delete: if teaches(code) || (signedIn() && resource.data.uid == request.auth.uid);
+      }
+
       // Live games. The teacher runs the game; students can only join, answer and pick.
       match /games/{gameId} {
         function game() {

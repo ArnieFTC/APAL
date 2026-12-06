@@ -16,6 +16,8 @@ export interface ClassInfo {
   teacherUid: string;
   pathway: string;
   leaderboardOn: boolean;
+  /** The teacher turned the class chat off for students. */
+  chatOff?: boolean;
 }
 
 export const MIN_PASSWORD = 6;

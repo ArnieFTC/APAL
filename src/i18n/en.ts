@@ -216,6 +216,23 @@ export const en = {
   addTopic: 'Add topic',
   deleteTopic: 'Delete this topic',
   confirmDeleteTopic: 'Delete this topic and all its questions?',
+
+  chat: 'Class chat',
+  chatNote: 'Send messages to your class. Students can reply and react with 👍 or 👎.',
+  openChat: 'Open chat',
+  chatPlaceholder: 'Write a message…',
+  send: 'Send',
+  chatEmpty: 'No messages yet. Say hello!',
+  teacherLabel: 'Teacher',
+  deleteMsg: 'Delete',
+  confirmDeleteMsg: 'Delete this message?',
+  chatAllow: 'Let students use the chat',
+  chatOffNote: 'Your teacher has turned the chat off for now.',
+  chatSending: 'Sending…',
+  chatRules: 'Be kind. Your teacher can see every message.',
+  likeLabel: 'Thumbs up',
+  dislikeLabel: 'Thumbs down',
+  newMessages: 'New messages',
 };
 
 export type Strings = typeof en;
