@@ -3,7 +3,7 @@ import { num } from '../lib/format';
 import type { Rng } from '../lib/rng';
 import type { L, Skill, Vars } from './types';
 
-/** Coordinate geometry for Sevalaya 9th grade: midpoint, distance, and the equation of a circle. */
+/** Coordinate geometry for Sevalaya 9th grade: midpoint, trisection points, distance, and the equation of a circle. */
 
 const COORD: L = { en: 'Coordinate geometry', es: 'Geometría analítica', ta: 'ஆயத்தொலை வடிவியல்' };
 
@@ -33,6 +33,27 @@ function legs(r: Rng): [number, number, number] {
   const [a, b, c] = r.pick(TRIPLES);
   const swap = r.int(0, 1) === 1;
   return [(swap ? b : a) * r.sign(), (swap ? a : b) * r.sign(), c];
+}
+
+/** A and B whose trisection points are whole numbers: B − A is a multiple of 3 in x and y. */
+function thirds(r: Rng, lo = -9, hi = 9) {
+  const x1 = r.int(lo, hi);
+  const y1 = r.int(lo, hi);
+  const a = r.nonzero(-4, 4);
+  const b = r.int(-4, 4);
+  const x2 = x1 + 3 * a;
+  const y2 = y1 + 3 * b;
+  const px = x1 + a, py = y1 + b, qx = x1 + 2 * a, qy = y1 + 2 * b;
+  return {
+    x2, y2, px, py, qx, qy,
+    vars: {
+      A: pt(x1, y1), B: pt(x2, y2),
+      x1: num(x1), y1: num(y1), x2: num(x2), y2: num(y2), px1: p(x1), py1: p(y1),
+      sa: num(a), sb: num(b), psa: p(a), psb: p(b),
+      px: num(px), py: num(py), qx: num(qx), qy: num(qy),
+      x1n: x1, y1n: y1, x2n: x2, y2n: y2, an: a, bn: b, pxn: px, pyn: py, qxn: qx, qyn: qy,
+    } as Vars,
+  };
 }
 
 export const coordinateSkills: Skill[] = [
@@ -159,6 +180,184 @@ export const coordinateSkills: Skill[] = [
           [R(n(v, 'ax') + n(v, 'mxn'), 2), R(n(v, 'ay') + n(v, 'myn'), 2)],
           [R(n(v, 'mxn') - n(v, 'ax')), R(n(v, 'myn') - n(v, 'ay'))],
           [R(2 * n(v, 'mxn') + n(v, 'ax')), R(2 * n(v, 'myn') + n(v, 'ay'))],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'trisection',
+    unit: COORD,
+    title: { en: 'Trisection points of a line', es: 'Puntos de trisección de un segmento', ta: 'முப்பிரிப்புப் புள்ளிகள்' },
+    summary: {
+      en: 'The two points that cut the line from A to B into 3 equal parts.',
+      es: 'Los dos puntos que cortan la línea de A a B en 3 partes iguales.',
+      ta: 'A-இலிருந்து B வரை உள்ள கோட்டை 3 சம பாகங்களாக வெட்டும் இரண்டு புள்ளிகள்.',
+    },
+    prereqs: [],
+    lesson: {
+      body: {
+        en: 'Two trisection points cut the line from A to B into 3 equal parts. Think of walking from A to B in 3 equal steps. One step in x is (x₂ − x₁)/3. One step in y is (y₂ − y₁)/3. P, the point nearer A, is 1 step from A. Q, the point nearer B, is 2 steps from A. As a formula: P = ((2x₁ + x₂)/3, (2y₁ + y₂)/3) and Q = ((x₁ + 2x₂)/3, (y₁ + 2y₂)/3).',
+        es: 'Dos puntos de trisección cortan la línea de A a B en 3 partes iguales. Imagina que caminas de A a B en 3 pasos iguales. Un paso en x es (x₂ − x₁)/3. Un paso en y es (y₂ − y₁)/3. P, el punto más cerca de A, está a 1 paso de A. Q, el punto más cerca de B, está a 2 pasos de A. Con fórmula: P = ((2x₁ + x₂)/3, (2y₁ + y₂)/3) y Q = ((x₁ + 2x₂)/3, (y₁ + 2y₂)/3).',
+        ta: 'இரண்டு முப்பிரிப்புப் புள்ளிகள் A-இலிருந்து B வரை உள்ள கோட்டை 3 சம பாகங்களாக வெட்டுகின்றன. A-இலிருந்து B-க்கு 3 சம அடிகளில் நடப்பதாக நினையுங்கள். x-இல் ஒரு அடி = (x₂ − x₁)/3. y-இல் ஒரு அடி = (y₂ − y₁)/3. A-க்கு அருகில் உள்ள புள்ளி P, A-இலிருந்து 1 அடி. B-க்கு அருகில் உள்ள புள்ளி Q, A-இலிருந்து 2 அடி. சூத்திரமாக: P = ((2x₁ + x₂)/3, (2y₁ + y₂)/3), Q = ((x₁ + 2x₂)/3, (y₁ + 2y₂)/3).',
+      },
+      example: {
+        en: 'A(1, 2) and B(10, −4)\nOne step in x: (10 − 1) / 3 = 3\nOne step in y: (−4 − 2) / 3 = −2\nP = (1 + 3, 2 + (−2)) = (4, 0)\nQ = (4 + 3, 0 + (−2)) = (7, −2)',
+        es: 'A(1, 2) y B(10, −4)\nUn paso en x: (10 − 1) / 3 = 3\nUn paso en y: (−4 − 2) / 3 = −2\nP = (1 + 3, 2 + (−2)) = (4, 0)\nQ = (4 + 3, 0 + (−2)) = (7, −2)',
+        ta: 'A(1, 2), B(10, −4)\nx-இல் ஒரு அடி: (10 − 1) / 3 = 3\ny-இல் ஒரு அடி: (−4 − 2) / 3 = −2\nP = (1 + 3, 2 + (−2)) = (4, 0)\nQ = (4 + 3, 0 + (−2)) = (7, −2)',
+      },
+    },
+    teacherNotes: [
+      'Common mistake: finding the midpoint (dividing by 2) instead of dividing by 3.',
+      'Common mistake: giving the point nearer B when asked for the point nearer A. A quick sketch helps.',
+      'The "step" method (one third of the change, added to A) is the section formula with ratios 1:2 and 2:1.',
+      'When the change is not a multiple of 3 the answer is a fraction; 7/3 or 2.33 are both accepted.',
+    ],
+    templates: [
+      {
+        id: 'trisection-basic',
+        fields: ['x', 'y'],
+        gen(r) {
+          const t = thirds(r);
+          return { vars: t.vars, answer: [R(t.px), R(t.py)] };
+        },
+        prompt: {
+          en: 'A{A} and B{B}. Find the trisection point nearer A.',
+          es: 'A{A} y B{B}. Halla el punto de trisección más cerca de A.',
+          ta: 'A{A}, B{B}. A-க்கு அருகில் உள்ள முப்பிரிப்புப் புள்ளியைக் கண்டுபிடியுங்கள்.',
+        },
+        hint: {
+          en: 'Split the way from A to B into 3 equal steps. One step in x is ({x2} − {px1}) / 3. The point nearer A is one step from A. Do the same for y.',
+          es: 'Divide el camino de A a B en 3 pasos iguales. Un paso en x es ({x2} − {px1}) / 3. El punto más cerca de A está a un paso de A. Haz lo mismo con y.',
+          ta: 'A-இலிருந்து B வரை உள்ள வழியை 3 சம அடிகளாகப் பிரியுங்கள். x-இல் ஒரு அடி = ({x2} − {px1}) / 3. A-க்கு அருகில் உள்ள புள்ளி A-இலிருந்து ஒரு அடி. y-க்கும் அதேபோல்.',
+        },
+        solution: { en: 'x: ({x2} − {px1}) / 3 = {sa}\ny: ({y2} − {py1}) / 3 = {sb}\nP = ({x1} + {psa}, {y1} + {psb}) = ({px}, {py})' },
+        mistakes: (v) => [
+          [R(n(v, 'x1n') + n(v, 'x2n'), 2), R(n(v, 'y1n') + n(v, 'y2n'), 2)],
+          [R(n(v, 'qxn')), R(n(v, 'qyn'))],
+          [R(n(v, 'an')), R(n(v, 'bn'))],
+        ],
+      },
+      {
+        id: 'trisection-near-b',
+        fields: ['x', 'y'],
+        gen(r) {
+          const t = thirds(r);
+          return { vars: t.vars, answer: [R(t.qx), R(t.qy)] };
+        },
+        prompt: {
+          en: 'A{A} and B{B}. Find the trisection point nearer B.',
+          es: 'A{A} y B{B}. Halla el punto de trisección más cerca de B.',
+          ta: 'A{A}, B{B}. B-க்கு அருகில் உள்ள முப்பிரிப்புப் புள்ளியைக் கண்டுபிடியுங்கள்.',
+        },
+        hint: {
+          en: 'One step in x is ({x2} − {px1}) / 3. The point nearer B is two steps from A. Do the same for y.',
+          es: 'Un paso en x es ({x2} − {px1}) / 3. El punto más cerca de B está a dos pasos de A. Haz lo mismo con y.',
+          ta: 'x-இல் ஒரு அடி = ({x2} − {px1}) / 3. B-க்கு அருகில் உள்ள புள்ளி A-இலிருந்து இரண்டு அடி. y-க்கும் அதேபோல்.',
+        },
+        solution: { en: 'x: ({x2} − {px1}) / 3 = {sa}\ny: ({y2} − {py1}) / 3 = {sb}\nQ = ({x1} + 2 × {psa}, {y1} + 2 × {psb}) = ({qx}, {qy})' },
+        mistakes: (v) => [
+          [R(n(v, 'x1n') + n(v, 'x2n'), 2), R(n(v, 'y1n') + n(v, 'y2n'), 2)],
+          [R(n(v, 'pxn')), R(n(v, 'pyn'))],
+          [R(2 * n(v, 'an')), R(2 * n(v, 'bn'))],
+        ],
+      },
+      {
+        id: 'trisection-road',
+        fields: ['x', 'y'],
+        gen(r) {
+          const t = thirds(r, 0, 9);
+          return { vars: t.vars, answer: [R(t.px), R(t.py)] };
+        },
+        prompt: {
+          en: 'On a village map, a straight road goes from the bus stand at {A} to the school at {B}. Two street lights cut the road into 3 equal parts. Where is the light nearer the bus stand?',
+          es: 'En el mapa de un pueblo, un camino recto va de la parada de autobús en {A} a la escuela en {B}. Dos faroles cortan el camino en 3 partes iguales. ¿Dónde está el farol más cerca de la parada?',
+          ta: 'ஒரு கிராம வரைபடத்தில், பேருந்து நிலையம் {A}-இலிருந்து பள்ளி {B} வரை ஒரு நேரான சாலை போகிறது. இரண்டு தெரு விளக்குகள் சாலையை 3 சம பாகங்களாகப் பிரிக்கின்றன. பேருந்து நிலையத்துக்கு அருகில் உள்ள விளக்கு எங்கே?',
+        },
+        hint: {
+          en: 'The lights are the trisection points. The one nearer the bus stand is one step from {A}, where one step in x is ({x2} − {px1}) / 3.',
+          es: 'Los faroles son los puntos de trisección. El más cerca de la parada está a un paso de {A}; un paso en x es ({x2} − {px1}) / 3.',
+          ta: 'விளக்குகள் தான் முப்பிரிப்புப் புள்ளிகள். பேருந்து நிலையத்துக்கு அருகில் உள்ளது {A}-இலிருந்து ஒரு அடி. x-இல் ஒரு அடி = ({x2} − {px1}) / 3.',
+        },
+        solution: { en: 'x: ({x2} − {px1}) / 3 = {sa}\ny: ({y2} − {py1}) / 3 = {sb}\nLight = ({x1} + {psa}, {y1} + {psb}) = ({px}, {py})' },
+      },
+      {
+        id: 'trisection-both',
+        fields: ['P x', 'P y', 'Q x', 'Q y'],
+        display: (a) => `P(${show(a[0])}, ${show(a[1])}), Q(${show(a[2])}, ${show(a[3])})`,
+        gen(r) {
+          const t = thirds(r);
+          return { vars: t.vars, answer: [R(t.px), R(t.py), R(t.qx), R(t.qy)] };
+        },
+        prompt: {
+          en: 'Find both trisection points of the line from A{A} to B{B}. P is nearer A and Q is nearer B.',
+          es: 'Halla los dos puntos de trisección de la línea de A{A} a B{B}. P está más cerca de A y Q más cerca de B.',
+          ta: 'A{A}-இலிருந்து B{B} வரை உள்ள கோட்டின் இரண்டு முப்பிரிப்புப் புள்ளிகளையும் கண்டுபிடியுங்கள். P, A-க்கு அருகில்; Q, B-க்கு அருகில்.',
+        },
+        hint: {
+          en: 'Find one step: ({x2} − {px1}) / 3 in x and ({y2} − {py1}) / 3 in y. P is one step from A. Q is one more step from P.',
+          es: 'Halla un paso: ({x2} − {px1}) / 3 en x y ({y2} − {py1}) / 3 en y. P está a un paso de A. Q está un paso más allá de P.',
+          ta: 'ஒரு அடியைக் கண்டுபிடியுங்கள்: x-இல் ({x2} − {px1}) / 3, y-இல் ({y2} − {py1}) / 3. P, A-இலிருந்து ஒரு அடி. Q, P-இலிருந்து இன்னும் ஒரு அடி.',
+        },
+        solution: { en: 'x: ({x2} − {px1}) / 3 = {sa}\ny: ({y2} − {py1}) / 3 = {sb}\nP = ({x1} + {psa}, {y1} + {psb}) = ({px}, {py})\nQ = ({px} + {psa}, {py} + {psb}) = ({qx}, {qy})' },
+        mistakes: (v) => [
+          [R(n(v, 'qxn')), R(n(v, 'qyn')), R(n(v, 'pxn')), R(n(v, 'pyn'))],
+          [R(n(v, 'an')), R(n(v, 'bn')), R(2 * n(v, 'an')), R(2 * n(v, 'bn'))],
+        ],
+      },
+      {
+        id: 'trisection-fraction',
+        fields: ['x', 'y'],
+        gen(r) {
+          const x1 = r.int(-8, 8);
+          const y1 = r.int(-8, 8);
+          const x2 = x1 + 3 * r.int(-3, 3) + r.pick([1, 2]) * r.sign();
+          const y2 = y1 + r.nonzero(-9, 9);
+          const px = frac(2 * x1 + x2, 3);
+          const py = frac(2 * y1 + y2, 3);
+          return {
+            vars: { A: pt(x1, y1), B: pt(x2, y2), x1: num(x1), y1: num(y1), px2: p(x2), py2: p(y2), sx: 2 * x1 + x2, sy: 2 * y1 + y2, px: show(px), py: show(py), x1n: x1, y1n: y1, x2n: x2, y2n: y2 },
+            answer: [px, py],
+          };
+        },
+        prompt: {
+          en: 'A{A} and B{B}. Find the trisection point nearer A.\nEnter your answer as a fraction or decimal, like 7/3 or 2.33.',
+          es: 'A{A} y B{B}. Halla el punto de trisección más cerca de A.\nEscribe tu respuesta como fracción o decimal, por ejemplo 7/3 o 2.33.',
+          ta: 'A{A}, B{B}. A-க்கு அருகில் உள்ள முப்பிரிப்புப் புள்ளியைக் கண்டுபிடியுங்கள்.\nவிடையைப் பின்னமாகவோ (7/3) தசம எண்ணாகவோ (2.33) எழுதுங்கள்.',
+        },
+        hint: {
+          en: 'Use the formula: x = (2 × {x1} + {px2}) / 3. Do the same for y. The answer can be a fraction.',
+          es: 'Usa la fórmula: x = (2 × {x1} + {px2}) / 3. Haz lo mismo con y. La respuesta puede ser una fracción.',
+          ta: 'சூத்திரம்: x = (2 × {x1} + {px2}) / 3. y-க்கும் அதேபோல். விடை பின்னமாக இருக்கலாம்.',
+        },
+        solution: { en: 'x = (2 × {x1} + {px2}) / 3 = {sx}/3 = {px}\ny = (2 × {y1} + {py2}) / 3 = {sy}/3 = {py}\nP = ({px}, {py})' },
+        mistakes: (v) => [
+          [R(n(v, 'x1n') + n(v, 'x2n'), 2), R(n(v, 'y1n') + n(v, 'y2n'), 2)],
+          [R(n(v, 'x1n') + 2 * n(v, 'x2n'), 3), R(n(v, 'y1n') + 2 * n(v, 'y2n'), 3)],
+          [R(n(v, 'x1n') + n(v, 'x2n'), 3), R(n(v, 'y1n') + n(v, 'y2n'), 3)],
+        ],
+      },
+      {
+        id: 'trisection-endpoint',
+        fields: ['x', 'y'],
+        gen(r) {
+          const t = thirds(r, -6, 6);
+          return { vars: { ...t.vars, P: pt(t.px, t.py) }, answer: [R(t.x2), R(t.y2)] };
+        },
+        prompt: {
+          en: 'P{P} is the trisection point of AB nearer A, and A is {A}. Find B.',
+          es: 'P{P} es el punto de trisección de AB más cerca de A, y A es {A}. Halla B.',
+          ta: 'AB-யின் முப்பிரிப்புப் புள்ளி P{P}, A-க்கு அருகில் உள்ளது. A = {A}. B-ஐக் கண்டுபிடியுங்கள்.',
+        },
+        hint: {
+          en: 'From A to P is one step: {px} − {px1} = {sa} in x. B is 3 steps from A. Do the same for y.',
+          es: 'De A a P hay un paso: {px} − {px1} = {sa} en x. B está a 3 pasos de A. Haz lo mismo con y.',
+          ta: 'A-இலிருந்து P வரை ஒரு அடி: x-இல் {px} − {px1} = {sa}. B, A-இலிருந்து 3 அடி. y-க்கும் அதேபோல்.',
+        },
+        solution: { en: 'x: {x1} + 3 × {psa} = {x2}\ny: {y1} + 3 × {psb} = {y2}\nB = ({x2}, {y2})' },
+        mistakes: (v) => [
+          [R(2 * n(v, 'pxn') - n(v, 'x1n')), R(2 * n(v, 'pyn') - n(v, 'y1n'))],
+          [R(n(v, 'qxn')), R(n(v, 'qyn'))],
+          [R(3 * n(v, 'pxn')), R(3 * n(v, 'pyn'))],
         ],
       },
     ],

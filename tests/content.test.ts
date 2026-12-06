@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { asList, pathways } from '../src/content';
 import { seededRng } from '../src/lib/rng';
+const sevalaya = pathways['sevalaya-9'];
 
 const langs = ['en', 'es', 'ta'] as const;
 
@@ -37,3 +38,34 @@ for (const pathway of Object.values(pathways)) {
     }
   });
 }
+
+describe('trisection points', () => {
+  const skill = sevalaya.skills.find((s) => s.id === 'trisection')!;
+  const val = (r: { n: number; d: number }) => r.n / r.d;
+  const parse = (s: string) => s.replace(/[()]/g, '').split(',').map((t) => Number(t.trim().replace('−', '-')));
+
+  it('splits AB into three equal parts', () => {
+    for (const t of skill.templates) {
+      for (let i = 0; i < 50; i++) {
+        const { vars, answer } = t.gen(seededRng(i * 7 + 1));
+        const a = (Array.isArray(answer) ? answer : [answer]).map(val);
+        if (t.id === 'trisection-endpoint') {
+          const [ax, ay] = parse(String(vars.A));
+          const [px, py] = parse(String(vars.P));
+          expect(px).toBeCloseTo(ax + (a[0] - ax) / 3);
+          expect(py).toBeCloseTo(ay + (a[1] - ay) / 3);
+          continue;
+        }
+        const [ax, ay] = parse(String(vars.A));
+        const [bx, by] = parse(String(vars.B));
+        const nearB = t.id === 'trisection-near-b';
+        expect(a[0], t.id).toBeCloseTo(ax + ((nearB ? 2 : 1) * (bx - ax)) / 3);
+        expect(a[1], t.id).toBeCloseTo(ay + ((nearB ? 2 : 1) * (by - ay)) / 3);
+        if (a.length === 4) {
+          expect(a[2]).toBeCloseTo(ax + (2 * (bx - ax)) / 3);
+          expect(a[3]).toBeCloseTo(ay + (2 * (by - ay)) / 3);
+        }
+      }
+    }
+  });
+});

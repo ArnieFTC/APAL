@@ -130,6 +130,15 @@ export const GLOSSARY: GlossEntry[] = [
     },
   },
   {
+    id: 'trisection',
+    words: { en: ['trisection'], es: ['trisección'], ta: ['முப்பிரிப்பு'] },
+    def: {
+      en: 'Trisection points: the two points that cut a line into 3 equal parts.',
+      es: 'Puntos de trisección: los dos puntos que cortan una línea en 3 partes iguales.',
+      ta: 'முப்பிரிப்புப் புள்ளிகள்: ஒரு கோட்டை 3 சம பாகங்களாக வெட்டும் இரண்டு புள்ளிகள்.',
+    },
+  },
+  {
     id: 'distance',
     words: { en: ['distance'], es: ['distancia'], ta: ['தொலைவ', 'தொலைவு'] },
     def: {
