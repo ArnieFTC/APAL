@@ -27,6 +27,8 @@ export interface Template {
   solution: L;
   /** Labels for each answer box when the answer has more than one part, like ['x', 'y']. */
   fields?: string[];
+  /** The parts can be entered in any order, like the two solutions of a quadratic. List them smallest first. */
+  anyOrder?: boolean;
   /** How the full answer is written, e.g. "(3, −2)". Defaults to the numbers themselves. */
   display?(answer: Rational[]): string;
   /** Likely wrong answers, used as choices in live games. Random nearby answers fill any gap. */

@@ -1356,3 +1356,9 @@ textarea,
 .chat-compose .button {
   min-height: 48px;
 }
+
+/* A formula on its own line in a lesson. */
+.lesson-formula {
+  font-size: 1.15em;
+  font-weight: 600;
+}

@@ -61,6 +61,14 @@ function parseDecimal(s: string): Rational | null {
   return Number.isFinite(n) ? frac(n, d) : null;
 }
 
+/** Checks every answer box. With `anyOrder`, each typed value must match a different part of the answer. */
+export function allMatch(raw: string[], answer: Rational[], anyOrder = false): boolean {
+  if (raw.length !== answer.length) return false;
+  if (!anyOrder) return raw.every((r, i) => answerMatches(r, answer[i]));
+  if (raw.length === 0) return true;
+  return answer.some((a, i) => answerMatches(raw[0], a) && allMatch(raw.slice(1), answer.filter((_, j) => j !== i), true));
+}
+
 /**
  * True when what the learner typed matches the answer: exactly (7/3, 14/6, 2.5), or as a decimal
  * rounded or cut off to at least 2 places, for answers like 7/3 that have no exact decimal (2.33).

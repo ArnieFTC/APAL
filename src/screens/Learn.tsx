@@ -225,9 +225,14 @@ function Lesson({ skill }: { skill: Skill }) {
         <DefineButton />
       </div>
       <DefinitionCard />
-      <p>
-        <GlossText text={tl(skill.lesson.body)} />
-      </p>
+      {tl(skill.lesson.body)
+        .split('\n')
+        .filter((line) => line.trim())
+        .map((line, i) => (
+          <p key={i} className={line.startsWith('x = ') ? 'lesson-formula' : undefined}>
+            <GlossText text={line} />
+          </p>
+        ))}
       {skill.lesson.example.en && (
         <>
           <h3>{t('example')}</h3>

@@ -61,7 +61,9 @@ export const sameAnswer = (a: Rational[], b: Rational[]) => a.length === b.lengt
  */
 export function makeChoices(q: Question, rng: Rng = makeRng(), count = 4): { choices: string[]; correct: number } {
   const options: Rational[][] = [q.answer];
-  const add = (cand: Rational[]) => {
+  const add = (raw: Rational[]) => {
+    // Any-order answers are listed smallest first, so a swapped copy of the answer can't appear as a wrong choice.
+    const cand = q.template.anyOrder ? [...raw].sort((a, b) => a.n / a.d - b.n / b.d) : raw;
     if (options.length >= count || cand.length !== q.answer.length) return;
     if (cand.some((r) => !Number.isFinite(r.n / r.d))) return;
     const text = displayAnswer(q.template, cand);

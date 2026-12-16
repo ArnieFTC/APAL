@@ -25,7 +25,7 @@ import { useI18n } from '../i18n';
 import type { StringKey } from '../i18n/en';
 import { useLearner } from '../learner';
 import { go, href } from '../router';
-import { answerMatches, parseAnswer } from '../lib/rational';
+import { allMatch, parseAnswer } from '../lib/rational';
 import { NotFound } from './Learn';
 
 const MODES: Mode[] = ['practice', 'check', 'review', 'refresh'];
@@ -88,7 +88,7 @@ function Practice({ skill, mode }: { skill: Skill; mode: Mode }) {
   function submit(raw: string[]) {
     if (phase === 'resolved') return next();
     if (raw.some((r) => !parseAnswer(r))) return setFeedback('invalid');
-    const right = raw.length === question.answer.length && raw.every((r, i) => answerMatches(r, question.answer[i]));
+    const right = allMatch(raw, question.answer, question.template.anyOrder);
     if (right) return resolve(phase === 'hint' ? 'second' : 'first');
     if (!timed && phase === 'answer') {
       // First miss in practice: show a hint and let them try again.

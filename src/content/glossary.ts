@@ -247,6 +247,69 @@ export const GLOSSARY: GlossEntry[] = [
     },
   },
   {
+    id: 'quadratic',
+    words: { en: ['quadratic'], es: ['cuadrátic'], ta: ['இருபடி'] },
+    def: {
+      en: 'Something where x² is the highest power, like x² + 5x + 6.',
+      es: 'Algo donde x² es la mayor potencia, como x² + 5x + 6.',
+      ta: 'x² தான் மிகப் பெரிய அடுக்காக இருக்கும் கோவை. உதாரணம்: x² + 5x + 6.',
+    },
+  },
+  {
+    id: 'quadratic-formula',
+    words: { en: ['quadratic formula'], es: ['fórmula cuadrática'], ta: ['இருபடிச் சூத்திர'] },
+    def: {
+      en: 'For ax² + bx + c = 0: x = (−b ± √(b² − 4ac)) / 2a. It gives the x-values that solve the equation.',
+      es: 'Para ax² + bx + c = 0: x = (−b ± √(b² − 4ac)) / 2a. Da los valores de x que resuelven la ecuación.',
+      ta: 'ax² + bx + c = 0 என்றால்: x = (−b ± √(b² − 4ac)) / 2a. சமன்பாட்டின் விடைகளை இது தரும்.',
+    },
+  },
+  {
+    id: 'factor',
+    words: { en: ['factor'], es: ['factoriza'], ta: ['காரணிப்படுத்'] },
+    def: {
+      en: 'To write something as things multiplied together. Example: x² + 5x + 6 = (x + 2)(x + 3).',
+      es: 'Escribir algo como una multiplicación. Ejemplo: x² + 5x + 6 = (x + 2)(x + 3).',
+      ta: 'ஒன்றைப் பெருக்கலாக எழுதுவது. உதாரணம்: x² + 5x + 6 = (x + 2)(x + 3).',
+    },
+  },
+  {
+    id: 'function',
+    words: { en: ['function'], es: ['función', 'funciones'], ta: ['சார்பு', 'சார்பி'] },
+    def: {
+      en: 'A rule: put in a number x and get out one number, f(x). If f(x) = x² + 1, then f(3) = 10.',
+      es: 'Una regla: metes un número x y sale un número, f(x). Si f(x) = x² + 1, entonces f(3) = 10.',
+      ta: 'ஒரு விதி: x என்ற எண்ணைப் போட்டால் f(x) என்ற ஒரு எண் வரும். f(x) = x² + 1 என்றால், f(3) = 10.',
+    },
+  },
+  {
+    id: 'zeros',
+    words: { en: ['zeros'], es: ['ceros'], ta: ['பூச்சியங்க'] },
+    def: {
+      en: 'The x-values that make a function equal 0. On a graph, they are where it crosses the x-axis.',
+      es: 'Los valores de x que hacen que una función sea 0. En la gráfica, son donde cruza el eje x.',
+      ta: 'ஒரு சார்பு 0 ஆகும் x மதிப்புகள். வரைபடம் x-அச்சை வெட்டும் இடங்கள்.',
+    },
+  },
+  {
+    id: 'discriminant',
+    words: { en: ['discriminant'], es: ['discriminante'], ta: ['தன்மைக்காட்டி'] },
+    def: {
+      en: 'The number b² − 4ac. It tells you how many real solutions a quadratic equation has.',
+      es: 'El número b² − 4ac. Dice cuántas soluciones reales tiene una ecuación cuadrática.',
+      ta: 'b² − 4ac என்ற எண். இருபடிச் சமன்பாட்டுக்கு எத்தனை மெய் விடைகள் என்று சொல்லும்.',
+    },
+  },
+  {
+    id: 'real',
+    words: { en: ['real'], es: ['real'], ta: ['மெய்'] },
+    def: {
+      en: 'Real numbers are all the ordinary numbers: whole numbers, fractions, decimals and negatives.',
+      es: 'Los números reales son todos los números comunes: enteros, fracciones, decimales y negativos.',
+      ta: 'மெய் எண்கள்: நாம் வழக்கமாகப் பயன்படுத்தும் எல்லா எண்களும். முழு எண்கள், பின்னங்கள், தசம எண்கள், − எண்கள்.',
+    },
+  },
+  {
     id: 'extras',
     words: { en: ['extras'], es: ['extras'], ta: ['உதிரி'] },
     def: {

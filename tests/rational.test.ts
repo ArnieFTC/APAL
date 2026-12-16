@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerMatches, equal, frac, parseAnswer, show } from '../src/lib/rational';
+import { allMatch, answerMatches, equal, frac, parseAnswer, show } from '../src/lib/rational';
 
 describe('parseAnswer', () => {
   it.each([
@@ -49,5 +49,19 @@ describe('answerMatches', () => {
     expect(answerMatches('2.34', frac(7, 3))).toBe(false);
     expect(answerMatches('2.4', frac(5, 2))).toBe(false);
     expect(answerMatches('2.51', frac(5, 2))).toBe(false);
+  });
+});
+
+describe('allMatch', () => {
+  const roots = [frac(-1, 2), frac(3)];
+  it('accepts two solutions in either order, but not the same one twice', () => {
+    expect(allMatch(['3', '-1/2'], roots, true)).toBe(true);
+    expect(allMatch(['−0.5', '3'], roots, true)).toBe(true);
+    expect(allMatch(['3', '3'], roots, true)).toBe(false);
+    expect(allMatch(['3', '1/2'], roots, true)).toBe(false);
+  });
+  it('keeps the order when it matters, as for a point', () => {
+    expect(allMatch(['3', '-1/2'], roots)).toBe(false);
+    expect(allMatch(['-1/2', '3'], roots)).toBe(true);
   });
 });
