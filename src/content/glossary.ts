@@ -310,6 +310,24 @@ export const GLOSSARY: GlossEntry[] = [
     },
   },
   {
+    id: 'simplify',
+    words: { en: ['simplif'], es: ['simplific'], ta: ['சுருக்கு'] },
+    def: {
+      en: 'To write something in a shorter or easier way without changing its value. Example: √18 = 3√2.',
+      es: 'Escribir algo de forma más corta o fácil sin cambiar su valor. Ejemplo: √18 = 3√2.',
+      ta: 'மதிப்பு மாறாமல், எளிதாகவோ சின்னதாகவோ எழுதுவது. உதாரணம்: √18 = 3√2.',
+    },
+  },
+  {
+    id: 'perfect-square',
+    words: { en: ['perfect square'], es: ['cuadrado perfecto', 'cuadrados perfectos'], ta: ['முழு வர்க்க'] },
+    def: {
+      en: 'A whole number times itself: 4, 9, 16, 25, 36... Example: 9 = 3 × 3.',
+      es: 'Un número entero multiplicado por sí mismo: 4, 9, 16, 25, 36... Ejemplo: 9 = 3 × 3.',
+      ta: 'ஒரு முழு எண்ணை அதாலேயே பெருக்கினால் வருவது: 4, 9, 16, 25, 36... உதாரணம்: 9 = 3 × 3.',
+    },
+  },
+  {
     id: 'extras',
     words: { en: ['extras'], es: ['extras'], ta: ['உதிரி'] },
     def: {

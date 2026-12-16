@@ -1,9 +1,10 @@
 import { frac, show, type Rational } from '../lib/rational';
 import { linear, num, plus } from '../lib/format';
 import type { Rng } from '../lib/rng';
+import { rootsSkill } from './roots';
 import type { L, Skill, Vars } from './types';
 
-/** Quadratic functions: factoring, then solving by factoring, then the quadratic formula. */
+/** Quadratic functions: a square-root warm-up, factoring, then solving by factoring, then the quadratic formula. */
 
 const QUADRATIC: L = { en: 'Quadratic functions', es: 'Funciones cuadráticas', ta: 'இருபடிச் சார்புகள்' };
 
@@ -124,6 +125,7 @@ const FORMULA_STEPS: L = {
 };
 
 export const quadraticSkills: Skill[] = [
+  rootsSkill(QUADRATIC),
   {
     id: 'quad-factor',
     unit: QUADRATIC,

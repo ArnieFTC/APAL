@@ -78,6 +78,19 @@ describe('quadratics', () => {
     });
   });
 
+  it('simplified square roots are equal to the original and fully simplified', () => {
+    const value = (side: string, vars: Record<string, number>) =>
+      evaluate(side.replace(/√(\d+|m)/g, '($1)**0.5').replace('±', '+'), vars);
+    for (const t of templates.filter((x) => x.id.startsWith('roots-'))) {
+      each(t.id, (text, _, a) => {
+        const [lhs, rhs] = text.split('\n')[1].split(' = ');
+        const vars = Object.fromEntries(t.fields!.map((f, i) => [f, a[i]]));
+        expect(value(lhs, {}), text).toBeCloseTo(value(rhs, vars), 9);
+        if (a.length === 2) for (const sq of [4, 9, 16, 25]) expect(a[1] % sq, text).not.toBe(0);
+      });
+    }
+  });
+
   it('the discriminant and the number of solutions are right', () => {
     const discriminant = (math: string) => {
       const f = (x: number) => evaluate(math.split(' = ')[0], { x });
