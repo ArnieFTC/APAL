@@ -63,9 +63,9 @@ export function LiveSetup({ code, kind }: { code: string; kind: GameKind }) {
 
   if (!data) return <Loading />;
   const skills = data.pathway.skills;
-  // Quiz: every skill. Board: the newest five topics.
-  const defaultOn = (i: number) => (kind === 'quiz' ? true : i >= skills.length - 5);
-  const chosen = skills.filter((s, i) => on[s.id] ?? defaultOn(i));
+  // A quiz starts with every topic on. A board starts empty, so the teacher picks its categories.
+  const defaultOn = kind === 'quiz';
+  const chosen = skills.filter((s) => on[s.id] ?? defaultOn);
   const ok = kind === 'quiz' ? chosen.length >= 1 : chosen.length >= 2 && chosen.length <= 6;
 
   async function start() {
@@ -111,8 +111,8 @@ export function LiveSetup({ code, kind }: { code: string; kind: GameKind }) {
         <h2>{kind === 'quiz' ? t('chooseSkills') : t('categories')}</h2>
         {kind === 'board' && <small>{t('categoriesNote')}</small>}
         <ul className="pick-list">
-          {skills.map((s, i) => {
-            const checked = on[s.id] ?? defaultOn(i);
+          {skills.map((s) => {
+            const checked = on[s.id] ?? defaultOn;
             return (
               <li key={s.id}>
                 <label className="toggle">
