@@ -104,7 +104,7 @@ export function LiveSetup({ code, kind }: { code: string; kind: GameKind }) {
       <a className="back" href={href(`/class/${code}`)}>
         ← {t('backToClass')}
       </a>
-      <h1>{kind === 'quiz' ? t('quizGame') : t('boardGame')}</h1>
+      <h1>{kind === 'quiz' ? `${t('quizGame')} ${t('quizStyle')}` : `${t('boardGame')} ${t('boardStyle')}`}</h1>
       <p className="muted">{kind === 'quiz' ? t('quizGameNote') : t('boardGameNote')}</p>
 
       <section className="card form">

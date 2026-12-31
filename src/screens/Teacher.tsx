@@ -182,11 +182,15 @@ export function TeacherClass({ code }: { code: string }) {
         ) : (
           <div className="game-options">
             <a className="game-option" href={href(`/class/${code}/play/quiz`)}>
-              <strong>{t('quizGame')}</strong>
+              <strong>
+                {t('quizGame')} {t('quizStyle')}
+              </strong>
               <span className="muted">{t('quizGameNote')}</span>
             </a>
             <a className="game-option" href={href(`/class/${code}/play/board`)}>
-              <strong>{t('boardGame')}</strong>
+              <strong>
+                {t('boardGame')} {t('boardStyle')}
+              </strong>
               <span className="muted">{t('boardGameNote')}</span>
             </a>
           </div>
