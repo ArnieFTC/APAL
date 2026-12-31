@@ -4,7 +4,7 @@ import { withCustom, type CustomContent } from '../content/custom';
 import { loadCustom } from '../store/custom';
 import { endGame, watchLiveGame } from '../store/live';
 import { auth } from '../firebase';
-import { setChatOff, watchUnread } from '../store/chat';
+import { setChatOff, watchPrivateUnread, watchUnread } from '../store/chat';
 import { Loading } from '../components/ui';
 import { levelOf, newProgress, skillOf, skillView } from '../engine/progress';
 import { DAY_MS } from '../engine/scheduler';
@@ -114,7 +114,9 @@ export function TeacherClass({ code }: { code: string }) {
   const [liveId, setLiveId] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
   const me = auth.currentUser?.uid;
-  useEffect(() => (me ? watchUnread(code, me, setUnread) : undefined), [code, me]);
+  useEffect(() => (me ? watchUnread({ code }, me, setUnread) : undefined), [code, me]);
+  const [privateUnread, setPrivateUnread] = useState<Set<string>>(new Set());
+  useEffect(() => (me ? watchPrivateUnread(code, me, setPrivateUnread) : undefined), [code, me]);
 
   useEffect(() => {
     getClass(code).then(setCls, console.error);
@@ -214,9 +216,18 @@ export function TeacherClass({ code }: { code: string }) {
         <a className="button primary" href={href(`/class/${code}/chat`)}>
           {t('openChat')}
         </a>
+        {students
+          ?.filter((s) => privateUnread.has(s.uid))
+          .map((s) => (
+            <a key={s.uid} className="message-link" href={href(`/class/${code}/chat/${s.uid}`)}>
+              ✉ {t('newPrivate', { name: s.name })}
+              <span className="dot" aria-hidden />
+            </a>
+          ))}
       </section>
 
       <h2>{t('students')}</h2>
+      <p className="muted">{t('privateHow')}</p>
       {!students ? (
         <Loading />
       ) : students.length === 0 ? (
@@ -245,6 +256,12 @@ export function TeacherClass({ code }: { code: string }) {
                   <tr key={s.uid}>
                     <td>
                       <strong>{s.name}</strong>
+                      <div>
+                        <a className="message-link" href={href(`/class/${code}/chat/${s.uid}`)} aria-label={t('chatWith', { name: s.name })}>
+                          ✉ {t('messageStudent')}
+                          {privateUnread.has(s.uid) && <span className="dot" aria-label={t('newMessages')} />}
+                        </a>
+                      </div>
                       {flagged.map((sk) => (
                         <div key={sk.id} className="flag">
                           ⚑ {t('flagPrereq', { list: sk.prereqs.map((id) => tl(pathway.skills.find((x) => x.id === id)!.title)).join(', ') || tl(sk.title) })}

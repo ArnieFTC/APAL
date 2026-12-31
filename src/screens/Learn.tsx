@@ -50,7 +50,9 @@ export function SkillMap() {
   useEffect(() => (cls ? watchLiveGame(cls.code, setLiveId) : undefined), [cls]);
   const chatOn = !!cls && !!uid && !cls.chatOff;
   const [unread, setUnread] = useState(false);
-  useEffect(() => (chatOn ? watchUnread(cls!.code, uid!, setUnread) : undefined), [chatOn, cls, uid]);
+  useEffect(() => (chatOn ? watchUnread({ code: cls!.code }, uid!, setUnread) : undefined), [chatOn, cls, uid]);
+  const [unreadPrivate, setUnreadPrivate] = useState(false);
+  useEffect(() => (cls && uid ? watchUnread({ code: cls.code, student: uid }, uid, setUnreadPrivate) : undefined), [cls, uid]);
 
   // Consecutive skills that share a unit are shown under one heading.
   const units: { title: string; skills: Skill[] }[] = [];
@@ -77,6 +79,12 @@ export function SkillMap() {
           <a className="chip-link" href={href('/chat')}>
             💬 {t('chat')}
             {unread && <span className="dot" aria-label={t('newMessages')} />}
+          </a>
+        )}
+        {cls && uid && (
+          <a className="chip-link" href={href('/chat/teacher')}>
+            ✉ {t('messageTeacher')}
+            {unreadPrivate && <span className="dot" aria-label={t('newMessages')} />}
           </a>
         )}
       </nav>

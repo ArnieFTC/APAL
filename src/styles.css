@@ -1262,6 +1262,14 @@ textarea,
 .chat-card p {
   margin: 0;
 }
+.message-link {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--brand);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
 .chat-list {
   display: flex;
   flex-direction: column;

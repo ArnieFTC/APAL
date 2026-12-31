@@ -234,6 +234,13 @@ export const en = {
   chatRules: 'Be kind. Your teacher can see every message.',
   likeLabel: 'Thumbs up',
   dislikeLabel: 'Thumbs down',
+  messageTeacher: 'Message teacher',
+  messageStudent: 'Message',
+  chatWith: 'Chat with {name}',
+  newPrivate: 'New message from {name}',
+  privateHow: 'Tap Message to chat privately with one student.',
+  privateNoteStudent: 'Only you and your teacher can see this chat. Messages here can’t be deleted.',
+  privateNoteTeacher: 'Only you and this student can see this chat. Messages here can’t be deleted.',
   newMessages: 'New messages',
 };
 

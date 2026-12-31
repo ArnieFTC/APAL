@@ -19,6 +19,25 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/classes/$(code)/students/$(request.auth.uid));
     }
 
+    // A new chat message: signed by its real sender, stamped with the server's clock.
+    function validMessage(code) {
+      let m = request.resource.data;
+      return m.uid == request.auth.uid
+        && m.teacher == teaches(code)
+        && m.text is string && m.text.size() > 0 && m.text.size() <= 500
+        && m.name is string && m.name.size() <= 60
+        && m.at == request.time
+        && m.reactions == {}
+        && m.keys().hasOnly(['uid', 'name', 'teacher', 'text', 'at', 'reactions']);
+    }
+    // The only change allowed to a message: setting or clearing your own 👍/👎.
+    function onlyMyReaction() {
+      let after = request.resource.data;
+      return after.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+        && after.reactions.diff(resource.data.reactions).affectedKeys().hasOnly([request.auth.uid])
+        && (!(request.auth.uid in after.reactions) || after.reactions[request.auth.uid] in ['up', 'down']);
+    }
+
     match /classes/{code} {
       // Anyone can look up a class by its code (to join). Only its teacher can list or change it.
       allow get: if true;
@@ -55,23 +74,27 @@ service cloud.firestore {
           return inClass(code) && classDoc(code).chatOff != true;
         }
         allow read: if teaches(code) || chatOpen();
-        allow create: if (teaches(code) || chatOpen())
-                      && request.resource.data.uid == request.auth.uid
-                      && request.resource.data.teacher == teaches(code)
-                      && request.resource.data.text is string
-                      && request.resource.data.text.size() > 0
-                      && request.resource.data.text.size() <= 500
-                      && request.resource.data.name is string
-                      && request.resource.data.name.size() <= 60
-                      && request.resource.data.at == request.time
-                      && request.resource.data.reactions == {}
-                      && request.resource.data.keys().hasOnly(['uid', 'name', 'teacher', 'text', 'at', 'reactions']);
-        allow update: if (teaches(code) || chatOpen())
-                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
-                      && request.resource.data.reactions.diff(resource.data.reactions).affectedKeys().hasOnly([request.auth.uid])
-                      && (!(request.auth.uid in request.resource.data.reactions)
-                          || request.resource.data.reactions[request.auth.uid] in ['up', 'down']);
+        allow create: if (teaches(code) || chatOpen()) && validMessage(code);
+        allow update: if (teaches(code) || chatOpen()) && onlyMyReaction();
         allow delete: if teaches(code) || (signedIn() && resource.data.uid == request.auth.uid);
+      }
+
+      // Private chat between the teacher and one student. Nobody else can read it, and nothing can be deleted.
+      match /chats/{studentUid} {
+        function inThisChat() {
+          return teaches(code) || (inClass(code) && request.auth.uid == studentUid);
+        }
+        // When the last message was and who sent it, for the "new message" dots.
+        allow read: if teaches(code) || (signedIn() && request.auth.uid == studentUid);
+        allow create, update: if inThisChat()
+                              && request.resource.data.keys().hasOnly(['at', 'by'])
+                              && request.resource.data.by == request.auth.uid
+                              && request.resource.data.at == request.time;
+        match /messages/{msgId} {
+          allow read: if inThisChat();
+          allow create: if inThisChat() && validMessage(code);
+          allow update: if inThisChat() && onlyMyReaction();
+        }
       }
 
       // Live games. The teacher runs the game; students can only join, answer and pick.

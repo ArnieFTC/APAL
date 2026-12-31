@@ -236,5 +236,12 @@ export const es: Strings = {
   chatRules: 'Sé amable. Tu docente puede ver todos los mensajes.',
   likeLabel: 'Me gusta',
   dislikeLabel: 'No me gusta',
+  messageTeacher: 'Escribir al docente',
+  messageStudent: 'Mensaje',
+  chatWith: 'Chat con {name}',
+  newPrivate: 'Mensaje nuevo de {name}',
+  privateHow: 'Toca Mensaje para hablar en privado con un estudiante.',
+  privateNoteStudent: 'Solo tú y tu docente pueden ver este chat. Los mensajes de aquí no se pueden borrar.',
+  privateNoteTeacher: 'Solo tú y este estudiante pueden ver este chat. Los mensajes de aquí no se pueden borrar.',
   newMessages: 'Mensajes nuevos',
 };

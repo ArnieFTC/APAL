@@ -82,7 +82,7 @@ export default function App() {
       if (sub === 'play' && (arg === 'quiz' || arg === 'board')) page = <LiveSetup key={arg} code={code} kind={arg} />;
       else if (sub === 'live' && arg) page = <LiveHost key={arg} code={code} id={arg} />;
       else if (sub === 'questions') page = <CustomEditor code={code} />;
-      else if (sub === 'chat') page = <TeacherChat code={code} />;
+      else if (sub === 'chat') page = <TeacherChat key={arg ?? 'class'} code={code} student={arg} />;
       else page = <TeacherClass code={code} />;
     }
     return (
@@ -136,7 +136,7 @@ function LearnerRoutes({ route }: { route: string[] }) {
     case 'live':
       return <LivePlay key={a} id={a} />;
     case 'chat':
-      return <StudentChat />;
+      return <StudentChat withTeacher={a === 'teacher'} />;
     default:
       return <SkillMap />;
   }

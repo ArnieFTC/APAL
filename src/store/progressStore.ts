@@ -101,6 +101,11 @@ export interface StudentRow {
   lastActive?: number;
 }
 
+export async function getStudentName(code: string, uid: string): Promise<string> {
+  const snap = await getDoc(doc(db, 'classes', code, 'students', uid));
+  return String(snap.data()?.name ?? '');
+}
+
 /** Live list of a class's students, for the teacher dashboard. */
 export function watchStudents(code: string, onChange: (rows: StudentRow[]) => void): () => void {
   return onSnapshot(collection(db, 'classes', code, 'students'), (snap) =>

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Loading } from '../components/ui';
 import { press } from '../components/press';
 import { useI18n } from '../i18n';
 import { useLearner } from '../learner';
 import { href } from '../router';
 import { auth } from '../firebase';
+import { getStudentName } from '../store/progressStore';
 import {
   MAX_MESSAGE,
   countReactions,
@@ -15,6 +16,7 @@ import {
   watchMessages,
   type Message,
   type Reaction,
+  type Room,
 } from '../store/chat';
 
 interface Me {
@@ -23,32 +25,58 @@ interface Me {
   teacher: boolean;
 }
 
-/** A student's view of their class chat. */
-export function StudentChat() {
+/** A student's view of their class chat, or of their private chat with the teacher. */
+export function StudentChat({ withTeacher }: { withTeacher: boolean }) {
   const { t } = useI18n();
   const { cls, uid, progress } = useLearner();
   if (!cls || !uid) return null;
   return (
     <ChatRoom
+      key={withTeacher ? 'teacher' : 'class'}
       code={cls.code}
+      student={withTeacher ? uid : undefined}
+      title={withTeacher ? t('messageTeacher') : t('chat')}
       me={{ uid, name: progress.name, teacher: false }}
-      off={cls.chatOff === true}
+      off={!withTeacher && cls.chatOff === true}
       back={{ to: '/', label: t('backToSkills') }}
     />
   );
 }
 
-/** The teacher's view: same room, plus deleting anyone's message. */
-export function TeacherChat({ code }: { code: string }) {
+/** The teacher's view: the class chat, plus deleting anyone's message, or a private chat with one student. */
+export function TeacherChat({ code, student }: { code: string; student?: string }) {
   const { t } = useI18n();
+  const [studentName, setStudentName] = useState('');
+  useEffect(() => {
+    if (student) getStudentName(code, student).then(setStudentName, console.error);
+  }, [code, student]);
   const user = auth.currentUser;
   if (!user) return <Loading />;
   const name = user.displayName?.split(' ')[0] || t('teacherLabel');
-  return <ChatRoom code={code} me={{ uid: user.uid, name, teacher: true }} off={false} back={{ to: `/class/${code}`, label: t('back') }} />;
+  return (
+    <ChatRoom
+      code={code}
+      student={student}
+      title={student ? t('chatWith', { name: studentName }) : t('chat')}
+      me={{ uid: user.uid, name, teacher: true }}
+      off={false}
+      back={{ to: `/class/${code}`, label: t('back') }}
+    />
+  );
 }
 
-function ChatRoom({ code, me, off, back }: { code: string; me: Me; off: boolean; back: { to: string; label: string } }) {
+function ChatRoom(props: {
+  code: string;
+  /** Set for a private chat: the student it belongs to. */
+  student?: string;
+  title: string;
+  me: Me;
+  off: boolean;
+  back: { to: string; label: string };
+}) {
+  const { code, student, title, me, off, back } = props;
   const { t } = useI18n();
+  const room = useMemo<Room>(() => ({ code, student }), [code, student]);
   const [rows, setRows] = useState<Message[] | null>(null);
   const [blocked, setBlocked] = useState(off);
   const [draft, setDraft] = useState('');
@@ -56,21 +84,21 @@ function ChatRoom({ code, me, off, back }: { code: string; me: Me; off: boolean;
 
   useEffect(() => {
     if (off) return;
-    return watchMessages(code, setRows, () => setBlocked(true));
-  }, [code, off]);
+    return watchMessages(room, setRows, () => setBlocked(true));
+  }, [room, off]);
 
   // Keep the newest message in view, and remember what's been seen for the "new" dot.
   const newest = rows?.at(-1);
   useEffect(() => {
     if (!newest) return;
     end.current?.scrollIntoView({ block: 'end' });
-    markSeen(code, me.uid, newest.at);
-  }, [newest?.id, newest?.at, code, me.uid]);
+    markSeen(room, me.uid, newest.at);
+  }, [newest?.id, newest?.at, room, me.uid]);
 
   function send(e?: FormEvent) {
     e?.preventDefault();
     if (!draft.trim()) return;
-    sendMessage(code, me, draft);
+    sendMessage(room, me, draft);
     setDraft('');
   }
 
@@ -79,18 +107,18 @@ function ChatRoom({ code, me, off, back }: { code: string; me: Me; off: boolean;
       <a className="back" href={href(back.to)}>
         ← {back.label}
       </a>
-      <h1>{t('chat')}</h1>
+      <h1>{title}</h1>
       {blocked ? (
-        <p className="card muted">{t('chatOffNote')}</p>
+        <p className="card muted">{student ? t('errGeneric') : t('chatOffNote')}</p>
       ) : !rows ? (
         <Loading />
       ) : (
         <>
-          <p className="muted small">{t('chatRules')}</p>
+          <p className="muted small">{!student ? t('chatRules') : me.teacher ? t('privateNoteTeacher') : t('privateNoteStudent')}</p>
           <div className="chat-list">
             {rows.length === 0 && <p className="muted chat-empty">{t('chatEmpty')}</p>}
             {rows.map((m) => (
-              <Bubble key={m.id} m={m} me={me} code={code} />
+              <Bubble key={m.id} m={m} me={me} room={room} />
             ))}
             <div ref={end} />
           </div>
@@ -116,12 +144,13 @@ function ChatRoom({ code, me, off, back }: { code: string; me: Me; off: boolean;
   );
 }
 
-function Bubble({ m, me, code }: { m: Message; me: Me; code: string }) {
+function Bubble({ m, me, room }: { m: Message; me: Me; room: Room }) {
   const { t } = useI18n();
   const mine = m.uid === me.uid;
   const { up, down } = countReactions(m);
   const my = m.reactions[me.uid];
-  const canDelete = mine || me.teacher;
+  // Private messages stay, so there is always a record of what was said.
+  const canDelete = !room.student && (mine || me.teacher);
 
   const reactButton = (r: Reaction, emoji: string, n: number, label: string) => (
     <button
@@ -129,7 +158,7 @@ function Bubble({ m, me, code }: { m: Message; me: Me; code: string }) {
       className={my === r ? 'react on' : 'react'}
       aria-pressed={my === r}
       aria-label={label}
-      {...press(() => react(code, m, me.uid, r))}
+      {...press(() => react(room, m, me.uid, r))}
     >
       {emoji} {n > 0 && <span>{n}</span>}
     </button>
@@ -147,7 +176,7 @@ function Bubble({ m, me, code }: { m: Message; me: Me; code: string }) {
         {reactButton('up', '👍', up, t('likeLabel'))}
         {reactButton('down', '👎', down, t('dislikeLabel'))}
         {canDelete && (
-          <button type="button" className="link-button" onClick={() => confirm(t('confirmDeleteMsg')) && deleteMessage(code, m.id)}>
+          <button type="button" className="link-button" onClick={() => confirm(t('confirmDeleteMsg')) && deleteMessage(room.code, m.id)}>
             {t('deleteMsg')}
           </button>
         )}
