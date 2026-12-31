@@ -66,6 +66,8 @@ export function makeChoices(q: Question, rng: Rng = makeRng(), count = 4): { cho
     const cand = q.template.anyOrder ? [...raw].sort((a, b) => a.n / a.d - b.n / b.d) : raw;
     if (options.length >= count || cand.length !== q.answer.length) return;
     if (cand.some((r) => !Number.isFinite(r.n / r.d))) return;
+    // Lengths, areas and volumes are never negative, so a negative choice would give itself away.
+    if (q.template.figure && cand.some((r) => r.n <= 0)) return;
     const text = displayAnswer(q.template, cand);
     if (options.some((o) => displayAnswer(q.template, o) === text)) return;
     options.push(cand);

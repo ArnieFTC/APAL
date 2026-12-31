@@ -1362,3 +1362,42 @@ textarea,
   font-size: 1.15em;
   font-weight: 600;
 }
+
+/* Labelled drawings of 3D shapes. */
+.solid {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  margin: 0 auto 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.solid .solid-fill {
+  fill: var(--brand-soft);
+  stroke: none;
+}
+.solid .solid-hidden {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.solid .solid-measure {
+  stroke: var(--brand);
+}
+.solid .solid-dot {
+  fill: var(--brand);
+  stroke: none;
+}
+.solid text {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 14px;
+  font-weight: 700;
+}
+.host .solid {
+  max-width: 280px;
+}

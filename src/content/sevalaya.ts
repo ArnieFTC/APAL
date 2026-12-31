@@ -3,12 +3,13 @@ import { linear, num, plus, term } from '../lib/format';
 import type { L, Pathway } from './types';
 import { coordinateSkills } from './coordinate';
 import { quadraticSkills } from './quadratics';
+import { solidSkills } from './solids';
 import { withExtras } from './extra';
 
 const LINEAR: L = { en: 'Linear equations', es: 'Ecuaciones lineales', ta: 'ஒருபடிச் சமன்பாடுகள்' };
 
 /**
- * Sevalaya, 9th grade: linear equations, coordinate geometry, then quadratic functions.
+ * Sevalaya, 9th grade: linear equations, coordinate geometry, quadratic functions, then surface area and volume.
  * Tamil uses plain, everyday words, keeping the maths terms students see in Tamil Nadu textbooks
  * (சமன்பாடு, பின்னம், நடுப்புள்ளி, தொலைவு, வட்டம், மையம், ஆரம்). Tamil and Spanish still need a check by a fluent reader.
  */
@@ -444,5 +445,6 @@ export const sevalaya: Pathway = {
     },
     ...coordinateSkills,
     ...quadraticSkills,
+    ...solidSkills,
   ]),
 };

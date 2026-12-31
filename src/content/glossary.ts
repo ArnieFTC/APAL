@@ -328,6 +328,105 @@ export const GLOSSARY: GlossEntry[] = [
     },
   },
   {
+    id: 'volume',
+    words: { en: ['volume'], es: ['volumen'], ta: ['கன அள'] },
+    def: {
+      en: 'How much space is inside a 3D shape. For a box: length × width × height. Measured in cubes, like cm³.',
+      es: 'Cuánto espacio hay dentro de una figura en 3D. Para una caja: largo × ancho × alto. Se mide en cubos, como cm³.',
+      ta: 'ஒரு வடிவத்துக்கு உள்ளே இருக்கும் இடத்தின் அளவு. பெட்டிக்கு: நீளம் × அகலம் × உயரம். செ.மீ.³ மாதிரி அளப்போம்.',
+    },
+  },
+  {
+    id: 'surface-area',
+    words: { en: ['surface area'], es: ['área de la superficie', 'área de su superficie'], ta: ['புறப்பரப்'] },
+    def: {
+      en: 'The area of all the outside faces of a 3D shape added together. It is how much paper covers the whole shape.',
+      es: 'La suma de las áreas de todas las caras de afuera de una figura en 3D. Es cuánto papel cubre toda la figura.',
+      ta: 'ஒரு வடிவத்தின் எல்லா வெளி முகங்களின் பரப்பையும் கூட்டினால் வருவது. முழுவதையும் மூட எவ்வளவு காகிதம் வேண்டும் என்பது.',
+    },
+  },
+  {
+    id: 'face',
+    words: { en: ['face'], es: ['caras', 'una cara', 'cada cara'], ta: ['முகம்', 'முகங்', 'முகத்'] },
+    def: {
+      en: 'One flat side of a 3D shape. A cube has 6 faces.',
+      es: 'Un lado plano de una figura en 3D. Un cubo tiene 6 caras.',
+      ta: 'ஒரு வடிவத்தின் ஒரு தட்டையான பக்கம். கனசதுரத்துக்கு 6 முகங்கள்.',
+    },
+  },
+  {
+    id: 'base',
+    words: { en: ['base'], es: ['área de la base', 'base'], ta: ['அடிப்பர', 'அடிப்பக்க'] },
+    def: {
+      en: 'The face a prism or pyramid is built on. B is the area of that face. In a flat triangle, the base is its bottom side.',
+      es: 'La cara sobre la que se construye un prisma o una pirámide. B es el área de esa cara. En un triángulo plano, la base es el lado de abajo.',
+      ta: 'பட்டகமோ பிரமிடோ எந்த முகத்தின் மேல் அமைகிறதோ அது அடிப்பக்கம். அதன் பரப்பு அடிப்பரப்பு, B. ஒரு முக்கோணத்தில் அடிப்பக்கம் என்றால் கீழ்ப்பக்கம்.',
+    },
+  },
+  {
+    id: 'cube',
+    words: { en: ['cube'], es: ['cubo'], ta: ['கனசதுர'] },
+    def: {
+      en: 'A box with 6 square faces, all the same size, like a dice.',
+      es: 'Una caja con 6 caras cuadradas iguales, como un dado.',
+      ta: '6 ஒரே அளவு சதுர முகங்கள் உள்ள பெட்டி, பகடை மாதிரி.',
+    },
+  },
+  {
+    id: 'sphere',
+    words: { en: ['sphere'], es: ['esfera'], ta: ['கோளம்', 'கோளத்'] },
+    def: {
+      en: 'A perfectly round ball shape.',
+      es: 'Una figura perfectamente redonda, como una bola.',
+      ta: 'முழுவதும் உருண்டையான பந்து வடிவம்.',
+    },
+  },
+  {
+    id: 'cylinder',
+    words: { en: ['cylinder'], es: ['cilindro'], ta: ['உருளைய', 'உருளை வ'] },
+    def: {
+      en: 'A can shape, with a circle at each end.',
+      es: 'Una figura como una lata, con un círculo en cada extremo.',
+      ta: 'டப்பா வடிவம். இரண்டு முனையிலும் ஒரு வட்டம் இருக்கும்.',
+    },
+  },
+  {
+    id: 'prism',
+    words: { en: ['prism', 'rectangular prism', 'triangular prism'], es: ['prisma'], ta: ['பட்டக', 'கனச்செவ்வக'] },
+    def: {
+      en: 'A 3D shape with two matching ends and flat sides joining them. A box and a tent are prisms. Volume = base area × height.',
+      es: 'Una figura en 3D con dos extremos iguales unidos por lados planos. Una caja y una tienda de campaña son prismas. Volumen = área de la base × altura.',
+      ta: 'ஒரே மாதிரி இரண்டு முனைகளைத் தட்டையான பக்கங்கள் இணைக்கும் வடிவம். பெட்டி, கூடாரம் இரண்டும் அப்படித்தான். கன அளவு = அடிப்பரப்பு × உயரம்.',
+    },
+  },
+  {
+    id: 'pyramid',
+    words: { en: ['pyramid', 'triangular pyramid'], es: ['pirámide'], ta: ['பிரமிட'] },
+    def: {
+      en: 'A 3D shape with a flat base and sides that meet at one point on top. Volume = 1/3 × base area × height.',
+      es: 'Una figura en 3D con una base plana y lados que se juntan en una punta arriba. Volumen = 1/3 × área de la base × altura.',
+      ta: 'கீழே தட்டையான அடிப்பக்கமும், மேலே ஒரு முனையில் சேரும் பக்கங்களும் உள்ள வடிவம். கன அளவு = 1/3 × அடிப்பரப்பு × உயரம்.',
+    },
+  },
+  {
+    id: 'diameter',
+    words: { en: ['diameter'], es: ['diámetro'], ta: ['விட்டம்', 'விட்டத்'] },
+    def: {
+      en: 'The distance all the way across a circle or ball, through the center. It is 2 × the radius.',
+      es: 'La distancia de lado a lado de un círculo o una bola, pasando por el centro. Es 2 × el radio.',
+      ta: 'வட்டத்தின் அல்லது பந்தின் ஒரு பக்கத்திலிருந்து மையம் வழியாக மறு பக்கம் வரை உள்ள தூரம். அது 2 × ஆரம்.',
+    },
+  },
+  {
+    id: 'pi',
+    words: { en: ['π'], es: ['π'], ta: ['π'] },
+    def: {
+      en: 'Say "pie". A number a little more than 3: about 3.14, or 22/7. The distance around any circle is π × its diameter.',
+      es: 'Se dice "pi". Un número un poco mayor que 3: más o menos 3.14, o 22/7. La distancia alrededor de cualquier círculo es π × su diámetro.',
+      ta: '"பை" என்று சொல்வோம். 3-ஐ விடக் கொஞ்சம் பெரிய எண்: சுமார் 3.14 அல்லது 22/7. எந்த வட்டத்தின் சுற்றளவும் π × விட்டம்.',
+    },
+  },
+  {
     id: 'extras',
     words: { en: ['extras'], es: ['extras'], ta: ['உதிரி'] },
     def: {

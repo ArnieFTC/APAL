@@ -14,6 +14,12 @@ export interface Generated {
   answer: Rational | Rational[];
 }
 
+/** A labelled drawing of a 3D shape. Each label sits on its own part of the drawing (see Solid.tsx). */
+export interface Figure {
+  shape: 'cube' | 'box' | 'sphere' | 'cylinder' | 'prism' | 'wedge' | 'pyramid';
+  labels: Partial<Record<string, string | number>>;
+}
+
 /**
  * One question in the bank. The wording is fixed and reviewed; the numbers are
  * generated fresh every time (like WebAssign), so no two attempts are identical.
@@ -31,6 +37,8 @@ export interface Template {
   anyOrder?: boolean;
   /** How the full answer is written, e.g. "(3, −2)". Defaults to the numbers themselves. */
   display?(answer: Rational[]): string;
+  /** A drawing shown with the question. */
+  figure?(vars: Vars): Figure;
   /** Likely wrong answers, used as choices in live games. Random nearby answers fill any gap. */
   mistakes?(vars: Vars, answer: Rational[]): Rational[][];
 }
@@ -42,7 +50,7 @@ export interface Skill {
   title: L;
   summary: L;
   prereqs: string[];
-  lesson: { body: L; example: L };
+  lesson: { body: L; example: L; figure?: Figure };
   /** Shown to teachers and tutors only. */
   teacherNotes: string[];
   templates: Template[];

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { findTemplate, getSkill } from '../content';
 import type { Pathway } from '../content/types';
+import { Solid } from '../components/Solid';
 import { MathText } from '../components/ui';
 import { fmtPoints, ranked, type ScoreRow } from '../engine/live';
 import { useI18n } from '../i18n';
@@ -17,6 +18,7 @@ export function LiveQuestionText({ pathway, q }: { pathway: Pathway; q: LiveQues
   return (
     <section className="card question live-question">
       {skill && <div className="eyebrow">{tl(skill.title)}</div>}
+      {template?.figure && <Solid figure={template.figure(q.vars)} />}
       <MathText text={template ? tl(template.prompt, q.vars) : (q.text ?? '')} />
     </section>
   );

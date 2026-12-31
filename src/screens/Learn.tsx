@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getSkill } from '../content';
 import type { Skill } from '../content/types';
 import { LevelBar, Loading, MathText } from '../components/ui';
+import { Solid } from '../components/Solid';
 import { DefineButton, DefineProvider, DefinitionCard, GlossText } from '../components/Define';
 import {
   BADGES,
@@ -225,11 +226,12 @@ function Lesson({ skill }: { skill: Skill }) {
         <DefineButton />
       </div>
       <DefinitionCard />
+      {skill.lesson.figure && <Solid figure={skill.lesson.figure} />}
       {tl(skill.lesson.body)
         .split('\n')
         .filter((line) => line.trim())
         .map((line, i) => (
-          <p key={i} className={line.startsWith('x = ') ? 'lesson-formula' : undefined}>
+          <p key={i} className={/^(x|V|SA|B) = /.test(line) ? 'lesson-formula' : undefined}>
             <GlossText text={line} />
           </p>
         ))}

@@ -4,6 +4,7 @@ import { displayAnswer, getSkill, makeFirstQuestion, makeQuestion, makeSimilarQu
 import type { Question, Skill } from '../content/types';
 import { NumberPad } from '../components/NumberPad';
 import { DefineButton, DefineProvider, DefinitionCard, GlossText } from '../components/Define';
+import { Solid } from '../components/Solid';
 import { MathText, Toast } from '../components/ui';
 import {
   CHECK_LENGTH,
@@ -219,6 +220,7 @@ function Practice({ skill, mode }: { skill: Skill; mode: Mode }) {
       )}
 
       <section className="card question">
+        {question.template.figure && <Solid figure={question.template.figure(question.vars)} />}
         <MathText text={tl(question.template.prompt, question.vars)} />
       </section>
 
